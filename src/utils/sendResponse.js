@@ -5,6 +5,5 @@ const sendResponse = (res, statusCode, message, data = null) => {
     data,
   });
 };
- 
+
 module.exports = sendResponse;
- 

@@ -18,3 +18,4 @@ module.exports = {
   registerValidation,
   loginValidation,
 };
+ 

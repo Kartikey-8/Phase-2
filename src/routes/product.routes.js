@@ -13,6 +13,8 @@ const authMiddleware = require("../middleware/auth.middleware");
 const roleMiddleware = require("../middleware/role.middleware");
 
 const validationMiddleware = require("../middleware/validation.middleware");
+
+const { sensitiveOpLimiter } = require("../config/rateLimit");
  
 const { createProductValidation } = require("../validations/product.validation");
 
@@ -22,10 +24,11 @@ router.get("/", getAllProducts);
 
 router.get("/:id", getSingleProduct);
 
-router.post("/", authMiddleware, roleMiddleware("admin"), validationMiddleware(createProductValidation), createProduct);
+router.post("/", sensitiveOpLimiter, authMiddleware, roleMiddleware("admin"), validationMiddleware(createProductValidation), createProduct);
 
-router.put("/:id", authMiddleware, roleMiddleware("admin"), validationMiddleware(createProductValidation), updateProduct);
+router.put("/:id", sensitiveOpLimiter, authMiddleware, roleMiddleware("admin"), validationMiddleware(createProductValidation), updateProduct);
 
-router.delete("/:id", authMiddleware, roleMiddleware("admin"), deleteProduct);
+router.delete("/:id", sensitiveOpLimiter, authMiddleware, roleMiddleware("admin"), deleteProduct);
 
 module.exports = router;
+ 

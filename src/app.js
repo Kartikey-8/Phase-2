@@ -20,11 +20,15 @@ const uploadRoutes = require("./routes/upload.routes");
 
 const errorMiddleware = require("./middleware/error.middleware");
 
+const { globalLimiter } = require("./config/rateLimit");
+
 const app = express();
 
 app.use(cors());
 
 app.use(express.json());
+
+app.use(globalLimiter);
  
 app.use(cookieParser());
 

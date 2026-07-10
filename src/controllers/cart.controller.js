@@ -12,10 +12,10 @@ const addToCart = asyncHandler(async (req, res) => {
     productId,
     quantity,
   );
-
+ 
   return sendResponse(res, 200, "Item added to cart successfully", cart);
 });
-
+ 
 const getCart = asyncHandler(async (req, res) => {
   const cart = await cartService.getCartService(req.user._id);
 

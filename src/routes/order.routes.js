@@ -15,20 +15,21 @@ const {
 const authMiddleware = require("../middleware/auth.middleware");
 const roleMiddleware = require("../middleware/role.middleware");
 const validationMiddleware = require("../middleware/validation.middleware");
+const { sensitiveOpLimiter } = require("../config/rateLimit");
 
 const router = express.Router();
 
 router.use(authMiddleware);
 
-router.post("/", placeOrder);
+router.post("/", sensitiveOpLimiter, placeOrder);
 
 router.get("/my-orders", getMyOrders);
 
-router.patch("/:id/cancel", cancelOrder);
+router.patch("/:id/cancel", sensitiveOpLimiter, cancelOrder);
 
 router.get("/all", roleMiddleware("admin"), getAllOrders);
 
-router.patch("/:id/status", roleMiddleware("admin"), validationMiddleware(updateOrderStatusValidation), updateOrderStatus);
+router.patch("/:id/status", sensitiveOpLimiter, roleMiddleware("admin"), validationMiddleware(updateOrderStatusValidation), updateOrderStatus);
 
 module.exports = router;
  

@@ -1,5 +1,5 @@
 const { Product } = require("../models/product.model");
-
+ 
 const ApiError = require("../utils/ApiError");
 
 const createProductService = async (data, userId) => {
@@ -48,7 +48,7 @@ const getSingleProductService = async (productId) => {
 
   return product;
 };
-
+ 
 const updateProductService = async (productId, data) => {
   const product = await Product.findByIdAndUpdate(productId, data, {
     new: true,
@@ -78,4 +78,4 @@ module.exports = {
   updateProductService,
   deleteProductService,
 };
- 
+  

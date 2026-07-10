@@ -1,5 +1,5 @@
 const asyncHandler = require("../middleware/asyncHandler.middleware");
-
+ 
 const authService = require("../services/auth.service");
 
 const sendResponse = require("../utils/sendResponse");
@@ -57,3 +57,4 @@ module.exports = {
   refreshAccessToken,
   logoutUser,
 };
+ 

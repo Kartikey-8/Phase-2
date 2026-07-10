@@ -1,14 +1,14 @@
 const { Cart } = require("../models/cart.model");
 const { Product } = require("../models/product.model");
 const ApiError = require("../utils/ApiError");
-
+  
 const addToCartService = async (userId, productId, quantity) => {
   const product = await Product.findById(productId);
 
   if (!product) {
     throw new ApiError(404, "Product not found");
   }
-
+ 
   let cart = await Cart.findOne({ user: userId });
 
   if (!cart) {
