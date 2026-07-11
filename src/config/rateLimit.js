@@ -1,15 +1,14 @@
 const rateLimit = require("express-rate-limit");
 const logger = require("../utils/logger");
 
-// Global rate limiter - applies to all requests
 const globalLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
+  windowMs: 15 * 60 * 1000,
+  max: 100,
   message: "Too many requests from this IP, please try again later.",
-  standardHeaders: true, // Return rate limit info in the `RateLimit-*` headers
-  legacyHeaders: false, // Disable the `X-RateLimit-*` headers
+  standardHeaders: true,
+  legacyHeaders: false,
   skip: (req) => {
-    // Skip rate limiting for health check or specific routes
+
     return req.path === "/health";
   },
   handler: (req, res) => {
@@ -22,15 +21,14 @@ const globalLimiter = rateLimit({
     });
   },
   keyGenerator: (req) => {
-    // Use user ID if authenticated, otherwise use IP
+
     return req.user?.id || req.ip;
   },
 });
 
-// Strict rate limiter - for authentication endpoints
 const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 5, // limit each IP to 5 requests per windowMs
+  windowMs: 15 * 60 * 1000,
+  max: 5,
   message: "Too many login attempts, please try again later.",
   standardHeaders: true,
   legacyHeaders: false,
@@ -44,15 +42,14 @@ const authLimiter = rateLimit({
     });
   },
   skip: (req) => {
-    // You can add conditions to skip certain requests
+
     return false;
   },
 });
 
-// Moderate rate limiter - for sensitive endpoints (create, update, delete)
 const sensitiveOpLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 30, // limit each IP to 30 requests per windowMs
+  windowMs: 15 * 60 * 1000,
+  max: 30,
   message: "Too many requests for this operation, please try again later.",
   standardHeaders: true,
   legacyHeaders: false,
@@ -70,10 +67,9 @@ const sensitiveOpLimiter = rateLimit({
   },
 });
 
-// Upload rate limiter - for file uploads
 const uploadLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000, // 1 hour
-  max: 10, // limit each IP to 10 uploads per hour
+  windowMs: 60 * 60 * 1000,
+  max: 10,
   message: "Too many file uploads, please try again later.",
   standardHeaders: true,
   legacyHeaders: false,
